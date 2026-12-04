@@ -1,0 +1,10 @@
+node_modules/
+test-results/
+.sites-local/
+
+# Account-specific hosting state and credentials
+.openai/
+.env
+.env.*
+!.env.example
+*.log

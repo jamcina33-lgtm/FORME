@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><script>try{var formeLanguage=localStorage.getItem("forme-language")==="en"?"en":"ar";document.documentElement.lang=formeLanguage;document.documentElement.dir=formeLanguage==="ar"?"rtl":"ltr";}catch{}</script><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292032">
+  <meta name="description" content="Meet FORME. Daily skincare essentials, a little less complicated. Find your everyday routine.">
+  <title>FORME — Skincare, in good form.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="home.css"><link rel="stylesheet" href="care-sections.css"><link rel="stylesheet" href="order-confirmation.css"><link rel="stylesheet" href="product-pages.css"><link rel="stylesheet" href="language.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%23e8f16b'/%3E%3Ctext x='17' y='49' font-family='Arial' font-weight='bold' font-size='54' fill='%23292032'%3Ef%3C/text%3E%3C/svg%3E">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#shop">Skip to products</a>
+  <div class="announcement">Everyday care, made simple.</div>
+  <header class="header">
+    <div class="brand-controls"><a href="#" class="wordmark" aria-label="FORME home">forme<span>.</span></a><button class="language-toggle" id="language-toggle" type="button" translate="no" aria-label="Switch to English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span class="language-label">English</span></button></div>
+    <nav aria-label="Main navigation"><a href="#shop">Shop all</a><a href="#routine">Your routine</a><a href="#about">Our approach</a></nav>
+    <div class="nav-actions"><button class="icon-button" id="search-open" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button class="bag-button" id="bag-open" aria-label="Open bag">Bag <span id="bag-count">0</span></button></div>
+  </header>
+  <main id="home-main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow">EVERYDAY SKINCARE</div><h1 id="hero-title">A little care.<br>A better day.</h1><p>Simple essentials for your everyday routine.</p><div class="hero-actions"><a class="button button-dark" href="#shop">Shop essentials</a><a class="hero-secondary" href="#routine">Find my routine</a></div></div>
+      <div class="hero-image"><img src="assets/hero.png" alt="FORME Daily Dew cleanser, Plump Up serum and Soft Reset cream in a lavender studio" fetchpriority="high"></div>
+    </section>
+    
+    <section class="shop section" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2 id="shop-title">The daily essentials.</h2></div><strong class="section-note">Cleanse. Hydrate. Protect.</strong></div>
+      <div class="shop-toolbar"><div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all" aria-pressed="true">All essentials <span>4</span></button><button class="filter" data-filter="cleanse" aria-pressed="false">Cleanse</button><button class="filter" data-filter="hydrate" aria-pressed="false">Hydrate</button><button class="filter" data-filter="protect" aria-pressed="false">Protect</button></div><label class="sort-label">Sort by <select id="sort" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label></div>
+      <div class="product-grid" id="products" aria-live="polite"></div>
+      <p class="shop-bottom">Find your forever favourites. Keep the routine simple.</p>
+    </section>
+    <section class="routine" id="routine" aria-labelledby="routine-title">
+      <div class="routine-visual"><img src="assets/hero.png" alt="A close look at the FORME daily skincare collection" loading="lazy"><div class="routine-label">THE EVERYDAY TRIO<span>Cleanse. Hydrate. Repeat.</span></div></div>
+      <div class="routine-copy"><span class="eyebrow">YOUR DAILY ROUTINE</span><h2 id="routine-title">Your shelf.<br>Simplified.</h2><p>A few good steps. A moment to yourself.<br>Let’s find your kind of daily.</p><div class="routine-steps"><span><i>01</i> Clean slate.</span><span><i>02</i> Drink it in.</span><span><i>03</i> Face the day.</span></div><button class="button button-dark" id="routine-open">Find my routine</button><span class="routine-small">Two questions. Your daily edit.</span></div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="about-heading"><span class="eyebrow">OUR APPROACH</span><h2 id="about-title">Good care.<br>Less complicated.</h2><p>Everyday skincare, with room to keep it simple.</p></div>
+      <ul class="care-principles"><li><h3>Keep it simple.</h3><p>A few daily essentials. No crowded shelf.</p></li><li><h3>Make it yours.</h3><p>A routine that fits your day, at your own pace.</p></li><li><h3>Know your products.</h3><p>Ingredients and how-to details, right where you shop.</p></li></ul>
+    </section>
+    <section class="faq section" aria-labelledby="faq-title">
+      <div class="faq-heading"><span class="eyebrow">THE ESSENTIALS, ANSWERED</span><h2 id="faq-title">A little clarity.</h2></div>
+      <div class="faq-list">
+        <details name="care-questions" open><summary>Where should I start?</summary><p>Begin with a cleanser, one hydration step and daytime sunscreen. Our routine finder helps you build a simple edit.</p><a class="faq-link" href="#routine">Explore your routine</a></details>
+        <details name="care-questions"><summary>Can I see the ingredients?</summary><p>Open a product to see its concept ingredients and suggested use. Final formulas will be confirmed before launch.</p></details>
+        <details name="care-questions"><summary>How do delivery and returns work?</summary><p>FORME is a demo store. Orders don’t ship, and no payments are collected.</p></details>
+      </div>
+    </section>
+    <section class="newsletter"><div><span class="eyebrow">KEEP GOOD COMPANY</span><h2>A little more FORME.</h2><p>New essentials. Shelf notes. Only the good stuff.</p></div><form id="newsletter-form"><label for="newsletter-email" class="sr-only">Email address</label><div class="email-row"><input type="email" id="newsletter-email" placeholder="Your email address" required autocomplete="email"><button type="submit">Count me in</button></div><p id="newsletter-status" aria-live="polite">Preview signup. No emails are sent.</p></form></section>
+  </main>
+  <main id="product-page" class="product-page" hidden></main>
+  <footer><div class="footer-top"><a href="#" class="wordmark">forme<span>.</span></a><span>A little care goes a long way.</span><a href="#shop">Back to the good stuff</a></div><div class="footer-bottom"><span>© <span id="year"></span> FORME. Concept store.</span><span>Preview store · No live payments.</span><button class="text-button" id="privacy-open">Privacy</button></div></footer>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-label="Full product photo"><button class="close-button" data-close aria-label="Close full photo">×</button><div id="gallery-zoom-content"></div></dialog>
+  <dialog id="bag-dialog" class="drawer" aria-label="Shopping bag"><div class="drawer-heading"><h2>Your bag<span id="drawer-count"></span></h2><button class="close-button" data-close aria-label="Close bag">×</button></div><div id="bag-content"></div></dialog>
+  <dialog id="search-dialog" class="search-dialog" aria-label="Product search"><div class="dialog-heading"><h2>Find your good stuff.</h2><button class="close-button" data-close aria-label="Close search">×</button></div><label for="search-input" class="sr-only">Search products</label><input id="search-input" type="search" placeholder="Try serum, hydration, SPF…" autocomplete="off"><div id="search-results" aria-live="polite"></div></dialog>
+  <dialog id="routine-dialog" class="small-dialog" aria-label="Routine finder"><button class="close-button" data-close aria-label="Close routine finder">×</button><div id="routine-content"></div></dialog>
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-label="Demo checkout"><div class="dialog-heading"><h2>A little good, on its way.</h2><button class="close-button" data-close aria-label="Close checkout">×</button></div><div id="checkout-content"></div></dialog>
+  <dialog id="privacy-dialog" class="small-dialog" aria-label="Privacy information"><button class="close-button" data-close aria-label="Close privacy information">×</button><span class="eyebrow">THE SHORT VERSION</span><h2>Your data, kept simple.</h2><p>This demo saves your bag and language preference in this browser. Search and routine answers stay on your device. Newsletter and checkout entries are not sent to a server or stored after you close the page.</p><p>Google Fonts receives normal browser requests when loading the typefaces. No analytics or marketing trackers are installed.</p><button class="button button-dark" id="clear-data">Clear saved data</button></dialog>
+  <div id="toast" role="status" class="toast"></div>
+</body>
+</html>
+

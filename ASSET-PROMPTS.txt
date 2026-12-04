@@ -1,0 +1,9 @@
+Provider: built-in image_gen. Both images are generated skincare packaging concepts.
+
+hero.png: Premium editorial FORME skincare still life. Pale butter yellow Daily Dew bottle with aubergine cap, frosted lavender Plump Up serum and lavender Soft Reset jar. Solid lavender studio set, clear gel swatch, water drops, hard directional flash, crisp shadows, close 85mm framing. No gradient graphics or headline.
+
+products.png: Precisely aligned 2-by-2 contact sheet of isolated photographic packshots. Top left: butter yellow Daily Dew bottle against pale yellow. Top right: lavender Plump Up dropper bottle against lilac. Bottom left: blush Soft Reset jar against pink. Bottom right: pale green Day Shield tube against green. Dark aubergine caps, FORME branding, consistent frontal framing, natural shadows, no gutters or extra graphics. The storefront shows each quadrant with CSS background positioning.
+
+products-angle.png: Built-in image_gen edit of the original products.png contact sheet. Preserve the four exact FORME packages and 2x2 quadrant positions. Photograph each whole package at a 25-degree angle from above on its matching yellow/lilac/pink/green background, with a few water drops and crisp daylight shadows. Preserve original package text, proportions and materials; no extra graphics or claims.
+
+products-context.png: Built-in image_gen edit of products.png. Preserve the same four exact packages in their equal 2x2 positions. Photograph Daily Dew with an ivory towel on a yellow shelf, Plump Up beside a glass dish on lilac tiles, Soft Reset with a towel on a pink bathroom ledge, and Day Shield on a sage window shelf. Calm natural light; no new product claims, flowers, extra products or graphics.
