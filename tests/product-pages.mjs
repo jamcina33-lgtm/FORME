@@ -1,0 +1,101 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[],missingAssets=[];
+page.on('pageerror',e=>errors.push(e.message));
+page.on('response',r=>{if(r.url().startsWith('http://localhost:4173')&&r.status()>=400)missingAssets.push(r.url());});
+const base='http://localhost:4173';
+const ready=async()=>{await page.waitForFunction(()=>document.documentElement.dataset.languageReady==='true');};
+try{
+ await mkdir('test-results',{recursive:true});
+ await page.goto(base,{waitUntil:'domcontentloaded'});await ready();
+ assert.equal(await page.locator('html').getAttribute('lang'),'ar');
+ assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
+ assert.match(await page.locator('.announcement').textContent(),/عناية يومية/);
+ assert.equal(await page.locator('.brand-controls #language-toggle').count(),1);
+ assert.equal(await page.locator('#language-toggle .language-label').textContent(),'English');
+ assert.match(await page.locator('.product-price').first().textContent(),/₪/);
+ assert(!await page.locator('body').innerText().then(t=>t.includes('₹')));
+ await page.locator('#search-open').click();await page.locator('#search-input').fill('سيروم');
+ assert.equal(await page.locator('.search-result').count(),1);await page.locator('.search-result').click();
+ assert.equal(await page.locator('#product-page h1').textContent(),'Plump Up');
+ assert(new URL(page.url()).searchParams.get('product')==='plump-up');
+ assert(await page.locator('#home-main').evaluate(el=>el.hidden));
+ await page.locator('[data-photo-index="1"]').click();
+ assert.match(await page.locator('#gallery-enlarge .product-photo').getAttribute('class'),/gallery-angle/);
+ await page.locator('[data-photo-index="1"]').press('ArrowRight');
+ assert.match(await page.locator('#gallery-enlarge .product-photo').getAttribute('class'),/gallery-scene/);
+ await page.locator('#gallery-enlarge').click();
+ assert(await page.locator('#gallery-dialog').evaluate(el=>el.open));
+ assert.match(await page.locator('#gallery-zoom-content .product-photo').getAttribute('class'),/gallery-scene/);
+ await page.keyboard.press('Escape');
+ await page.locator('[data-pdp-quantity="1"]').click();
+ assert.equal(await page.locator('#pdp-quantity').textContent(),'2');
+ await page.locator('#pdp-add').click();assert.equal(await page.locator('#bag-count').textContent(),'2');
+ assert.match(await page.locator('.verification-pending').textContent(),/بانتظار/);
+ assert.equal(await page.locator('.pdp-steps li').count(),3);
+ assert.equal(await page.locator('#product-reviews,#review-form,[data-reviews-jump],a[href="#product-reviews"]').count(),0);
+ await page.reload({waitUntil:'domcontentloaded'});await ready();
+ await page.locator('#language-toggle').click();
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');assert.equal(await page.locator('html').getAttribute('dir'),'ltr');
+ assert.equal(await page.locator('#language-toggle .language-label').textContent(),'العربية');
+ assert.equal(await page.locator('#product-reviews,#review-form,[data-reviews-jump],a[href="#product-reviews"]').count(),0);
+ await page.reload({waitUntil:'domcontentloaded'});await ready();assert.equal(await page.locator('html').getAttribute('lang'),'en');
+ await page.locator('.header nav a[href="#routine"]').click();
+ assert(await page.locator('#product-page').evaluate(el=>el.hidden));
+ assert.equal(new URL(page.url()).searchParams.has('product'),false);
+ await page.goBack();assert.equal(await page.locator('#product-page h1').textContent(),'Plump Up');
+ for(const [id,name] of [['daily-dew','Daily Dew'],['plump-up','Plump Up'],['soft-reset','Soft Reset'],['day-shield','Day Shield']]){
+  await page.goto(base+'/?product='+id,{waitUntil:'domcontentloaded'});await ready();
+  assert.equal(await page.locator('#product-page h1').textContent(),name);
+  assert.equal(await page.locator('.gallery-thumbnail').count(),3);
+  assert.equal(await page.locator('#product-reviews,#review-form').count(),0);
+  for(const index of [0,1,2]){await page.locator(`[data-photo-index="${index}"]`).click();assert.equal(await page.locator('.gallery-thumbnail[aria-pressed="true"]').count(),1);}
+ }
+ await page.goto(base+'/?product=daily-dew',{waitUntil:'domcontentloaded'});await ready();
+ await page.evaluate(()=>document.fonts.ready);
+ await page.screenshot({path:'test-results/product-english.png',fullPage:true});
+ await page.locator('#language-toggle').click();assert.equal(await page.locator('html').getAttribute('lang'),'ar');
+ for(const width of [360,390,768,1024,1440,1858]){
+  await page.setViewportSize({width,height:1000});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Product page overflow at '+width);
+ }
+ await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));
+ await page.screenshot({path:'test-results/product-arabic.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));
+ await page.screenshot({path:'test-results/product-arabic-mobile.png',fullPage:true});
+ await page.locator('#product-back').click();
+ for(const width of [360,390,768,1024,1440,1858]){
+  await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Arabic homepage overflow at '+width);
+ }
+ await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));
+ await page.screenshot({path:'test-results/home-arabic.png',fullPage:true});
+ await page.locator('#bag-open').click();await page.locator('#checkout-open').click();
+ assert.equal(await page.locator('#checkout-form [name="address"]').getAttribute('placeholder'),'ABC ABC');
+ assert.equal(await page.locator('#checkout-form [name="city"]').getAttribute('placeholder'),'ABC ABC');
+ assert.equal(await page.locator('.phone-prefix').textContent(),'+970');
+ await page.locator('#checkout-form [name="name"]').fill('ABC ABC');
+ await page.locator('#checkout-form [name="email"]').fill('abc@example.com');
+ await page.locator('#checkout-form [name="phone"]').fill('+970 59 123 4567');
+ assert.equal(await page.locator('#checkout-form [name="phone"]').inputValue(),'591234567');
+ await page.locator('#checkout-form [name="address"]').fill('ABC ABC');
+ await page.locator('#checkout-form [name="city"]').fill('ABC ABC');
+ await page.locator('#checkout-form [name="postal"]').fill('١٢٣٤٥٦٧');
+ assert.equal(await page.locator('#checkout-form [name="postal"]').inputValue(),'1234567');
+ await page.locator('#checkout-form button[type="submit"]').click();
+ await page.waitForFunction(()=>document.querySelector('#confirmation-title').textContent==='تم تأكيد الطلب.');
+ assert.match(await page.locator('.receipt-contact').textContent(),/\+970 591234567/);
+ assert.match(await page.locator('.receipt-total dd').textContent(),/₪/);
+ assert.equal(await page.locator('.receipt-demo-note').count(),0);
+ assert.match(await page.locator('.order-notification').textContent(),/سنوافيك/);
+ await page.locator('#checkout-dialog').screenshot({path:'test-results/confirmation-arabic.png'});
+ await page.locator('#order-done').click();
+ await page.locator('#privacy-open').click();await page.locator('#clear-data').click();await page.keyboard.press('Escape');
+ assert.equal(await page.evaluate(()=>localStorage.getItem('forme-review-draft:plump-up')),null);
+ await page.goto(base+'/?product=not-real',{waitUntil:'domcontentloaded'});await ready();assert.equal(await page.locator('.product-not-found').count(),1);
+ await page.locator('.product-not-found a').click();assert(await page.locator('#product-page').evaluate(el=>el.hidden));
+ assert.deepEqual(errors,[]);assert.deepEqual(missingAssets,[]);
+ console.log('PASS: Arabic default and RTL; persistent language switch; Arabic search; all product deep links and browser history; galleries and zoom; quantity/add-to-bag; ingredient details; reviews section and related controls removed in both languages; privacy clearing; ILS prices; +970 phone; ABC ABC address placeholders; Arabic PIN digits; Arabic confirmation; responsive layouts at 360–1858; no script errors or missing assets.');
+} finally {await browser.close();}

@@ -1,0 +1,75 @@
+.brand-controls{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.wordmark{direction:ltr;unicode-bidi:isolate;font-family:'Space Grotesk',Arial,sans-serif!important}
+.language-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 12px;border:1px solid #bfaecc;border-radius:7px;background:#eee8f3;color:#493254;font-size:13px;font-weight:600;white-space:nowrap;line-height:1.5}
+.language-toggle svg{height:17px;width:17px;stroke-width:1.5}
+.language-toggle:hover{background:#e5d9ee;border-color:#9a7eaf}
+.phone-input{display:flex;align-items:center;direction:ltr;border:1px solid var(--line);min-width:0;width:100%}
+.phone-prefix{font-size:14px;color:#5b446b;padding:0 0 0 12px;white-space:nowrap}
+.field .phone-input input{border:0;min-width:0;flex:1;width:100%;direction:ltr;text-align:left}
+.phone-input:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.field .phone-input input:focus-visible{outline:none}
+.receipt-contact>span:not(.receipt-contact-label){direction:ltr;unicode-bidi:plaintext;text-align:start}
+html[lang="ar"]{--font:'Noto Sans Arabic',Tahoma,Arial,sans-serif;--display:'Noto Sans Arabic',Tahoma,Arial,sans-serif}
+html[lang="ar"] body{font-family:var(--font)}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .eyebrow{letter-spacing:0!important}
+html[lang="ar"] .eyebrow{font-size:13px;line-height:1.8}
+html[lang="ar"] p{line-height:1.9}
+html[lang="ar"] .hero h1{font-size:clamp(47px,4.8vw,68px);line-height:1.5;margin-top:15px}
+html[lang="ar"] .hero-copy>p{max-width:350px;line-height:1.9}
+html[lang="ar"] .hero-image{margin-left:0;margin-right:auto}
+html[lang="ar"] .header nav a{font-size:15px}
+html[lang="ar"] .product-name,html[lang="ar"] .related-name,html[lang="ar"] .pdp-purchase h1{font-family:'Space Grotesk',Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+html[lang="ar"] .pdp-purchase h1{letter-spacing:-2px!important;text-align:right}
+html[lang="ar"] .section h2,html[lang="ar"] .pdp-section-heading h2{line-height:1.6}
+html[lang="ar"] .routine h2{font-size:43px;line-height:1.6;letter-spacing:0}
+html[lang="ar"] .about-heading h2{font-size:37px;line-height:1.55}
+html[lang="ar"] .routine-label{left:auto;right:24px}
+html[lang="ar"] .product-tag{left:auto;right:14px}
+html[lang="ar"] .add-button{right:auto;left:14px}
+html[lang="ar"] .related-product .add-button{left:0}
+html[lang="ar"] .related-product>div{padding-right:0;padding-left:45px}
+html[lang="ar"] select{background-position:left 5px center;padding-right:5px;padding-left:24px}
+html[lang="ar"] .faq-list summary{padding-right:0;padding-left:45px}
+html[lang="ar"] .faq-list summary:after{right:auto;left:0}
+html[lang="ar"] .faq-list p{max-width:680px}
+html[lang="ar"] .drawer{margin:0 auto 0 0;animation:rtl-slide-in .25s ease-out!important}
+html[lang="ar"] .small-dialog>.close-button,html[lang="ar"] .gallery-dialog>.close-button{right:auto;left:12px}
+html[lang="ar"] .email-row button{padding-left:0;padding-right:15px}
+html[lang="ar"] .pdp-steps{padding-left:0;padding-right:23px}
+html[lang="ar"] .pdp-steps li{padding-left:0;padding-right:10px}
+html[lang="ar"] .receipt-meta strong{margin-left:0;margin-right:4px}
+html[lang="ar"] .order-notification strong{font-size:24px;line-height:1.75;letter-spacing:0}
+html[lang="ar"] .confirmation-hero h2{font-size:33px;line-height:1.5}
+html[lang="ar"] .confirmation-hero .eyebrow{font-size:11px}
+html[lang="ar"] .pdp-purchase>.eyebrow{font-size:12px}
+html[lang="ar"] .receipt-preview{font-size:11px}
+html[lang="ar"] .gallery-count{direction:ltr}
+html[lang="ar"] .product-price,html[lang="ar"] .receipt-item-price,html[lang="ar"] .receipt-totals dd,html[lang="ar"] .pdp-price{unicode-bidi:isolate}
+@keyframes rtl-slide-in{from{opacity:0;transform:translateX(-35px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:1050px) and (min-width:761px){.brand-controls{gap:10px}.language-toggle{padding:7px 9px}.header nav{gap:23px}.header .wordmark{font-size:40px}html[lang="ar"] .header nav a{font-size:14px}html[lang="ar"] .routine h2{font-size:37px}}
+@media(max-width:760px){
+ .header>.brand-controls{grid-column:1;grid-row:1;gap:12px}
+ .language-toggle{min-height:35px;padding:6px 9px;font-size:12px;gap:5px}
+ .language-toggle svg{width:16px;height:16px}
+ .header .wordmark{font-size:36px}
+ .nav-actions{gap:8px}
+ html[lang="ar"] .hero h1{font-size:43px;line-height:1.5}
+ html[lang="ar"] .hero-copy>p{font-size:16px}
+ html[lang="ar"] .header nav{gap:24px}
+ html[lang="ar"] .header nav a,html[lang="ar"] .header nav a:last-child{font-size:14px}
+ html[lang="ar"] .routine h2{font-size:35px;line-height:1.6}
+ html[lang="ar"] .about-heading h2{font-size:30px;line-height:1.6}
+ html[lang="ar"] .routine-label{right:18px}
+ html[lang="ar"] .product-tag{right:10px}
+ html[lang="ar"] .add-button{left:10px}
+ html[lang="ar"] .related-product>div{padding:0}
+ html[lang="ar"] .faq-list summary{padding-left:39px}
+ html[lang="ar"] .pdp-steps{padding-right:20px}
+ html[lang="ar"] .pdp-steps li{padding-right:6px}
+ html[lang="ar"] .confirmation-hero h2{font-size:26px}
+ html[lang="ar"] .confirmation-hero .eyebrow{font-size:10px}
+ html[lang="ar"] .order-notification strong{font-size:21px;line-height:1.8}
+ html[lang="ar"] .order-progress li{font-size:11px}
+ html[lang="ar"] .order-progress li:after{right:29px;left:10px}
+}
+@media(max-width:390px){.header>.brand-controls{gap:8px}.header .wordmark{font-size:33px}.language-toggle{padding:6px 8px;font-size:11px}.language-toggle svg{height:15px;width:15px}.nav-actions{gap:4px}.bag-button{gap:5px}.header nav{gap:22px}html[lang="ar"] .header nav{gap:22px}html[lang="ar"] .header nav a,html[lang="ar"] .header nav a:last-child{font-size:13px}}

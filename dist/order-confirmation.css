@@ -1,0 +1,72 @@
+.checkout-dialog { border-radius: 16px; }
+.checkout-dialog .field { font-size: 14px; }
+.checkout-dialog.is-confirmed { max-width: 880px; padding: 25px 30px 28px; }
+.is-confirmed .dialog-heading { margin-bottom: 22px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.is-confirmed .dialog-heading > h2 { font-size: 20px; letter-spacing: -.5px; }
+.order-success.receipt { text-align: left; padding: 0; }
+.confirmation-hero { display: flex; align-items: center; gap: 20px; }
+.confirmation-icon { width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; background: #e9efdf; color: #4f6540; flex-shrink: 0; }
+.confirmation-icon svg { height: 36px; width: 36px; stroke-width: 2.4; }
+.confirmation-hero .eyebrow { color: #73637e; font-size: 11px; font-weight: 600; letter-spacing: .08em; }
+.confirmation-hero h2 { font-size: 38px; letter-spacing: -1.5px; line-height: 1.1; margin-top: 5px; outline: none; }
+.order-success .confirmation-hero p { font-size: 14px; line-height: 1.5; color: #756b7c; margin: 9px 0 0; }
+.receipt-meta { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 20px 0 17px; margin-top: 3px; border-bottom: 1px solid var(--line); font-size: 13px; color: #746a7b; }
+.receipt-meta strong { color: var(--ink); font-weight: 600; margin-left: 4px; }
+.receipt-meta > span:last-child { display: inline-flex; align-items: center; gap: 12px; }
+.receipt-preview { display: inline-block; font-size: 10px; letter-spacing: .06em; padding: 5px 7px; background: #eeeaf3; color: #675176; border-radius: 4px; }
+.order-progress { display: flex; list-style: none; margin: 0 0 22px; padding: 20px 0 0; }
+.order-progress li { flex: 1; display: flex; align-items: center; gap: 9px; font-size: 12px; color: #827989; }
+.order-progress li:after { content: ''; height: 1px; flex: 1; background: #dfd9e5; margin: 0 14px 0 5px; }
+.order-progress li:last-child { flex: 0 0 auto; }
+.order-progress li:last-child:after { content: none; }
+.progress-marker { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid #d9d1e0; background: var(--paper); border-radius: 50%; flex-shrink: 0; font-size: 12px; }
+.order-progress li[aria-current] { color: var(--ink); font-weight: 600; }
+.order-progress li[aria-current] .progress-marker { background: var(--ink); color: white; border-color: var(--ink); }
+.receipt-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+.receipt-grid h3 { font-family: var(--font); font-size: 15px; font-weight: 600; margin: 0 0 13px; }
+.receipt-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.receipt-item:first-child { padding-top: 0; }
+.receipt-item .product-photo { width: 54px; height: 59px; flex-shrink: 0; border-radius: 7px; }
+.receipt-item-info { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 5px; }
+.receipt-item-info strong { font-size: 14px; font-weight: 600; }
+.receipt-item-info > span { font-size: 12px; color: #827789; }
+.receipt-item-price { font-size: 14px; font-weight: 500; }
+.receipt-totals { margin: 13px 0 0; }
+.receipt-totals > div { display: flex; justify-content: space-between; gap: 15px; font-size: 13px; margin-top: 9px; color: #746a7b; }
+.receipt-totals dd { margin: 0; }
+.receipt-totals .receipt-total { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; color: var(--ink); font-size: 16px; font-weight: 700; }
+.receipt-delivery { background: #f1edf5; padding: 20px; border-radius: 10px; align-self: start; min-width: 0; }
+.receipt-delivery address { font-size: 14px; font-style: normal; line-height: 1.7; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.receipt-delivery address strong { font-weight: 600; margin-bottom: 3px; }
+.receipt-contact { display: grid; gap: 5px; margin-top: 17px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.receipt-contact-label { font-weight: 600; font-size: 12px; color: #73647d; }
+.order-success p.receipt-payment { margin: 18px 0 0; padding-top: 13px; border-top: 1px solid #dbd2e4; font-size: 12px; color: #73647d; }
+.order-notification { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 22px; text-align: center; }
+.order-notification strong { display: block; max-width: 680px; margin: 0 auto; font-family: var(--display); font-weight: 700; font-size: 25px; letter-spacing: -.5px; line-height: 1.3; }
+.order-success p.receipt-demo-note { max-width: 680px; font-size: 12px; line-height: 1.6; text-align: center; color: #807588; margin: 12px auto 17px; }
+.receipt > .button { display: flex; width: max-content; margin: 0 auto; min-width: 190px; }
+@media (max-width: 600px) {
+  .checkout-dialog.is-confirmed { padding: 17px 20px 23px; border-radius: 13px; }
+  .is-confirmed .dialog-heading { margin-bottom: 20px; padding-bottom: 12px; }
+  .is-confirmed .dialog-heading > h2 { font-size: 18px; max-width: none; }
+  .confirmation-hero { gap: 13px; align-items: center; }
+  .confirmation-icon { width: 46px; height: 46px; }
+  .confirmation-icon svg { width: 27px; height: 27px; }
+  .confirmation-hero .eyebrow { font-size: 9px; letter-spacing: .055em; }
+  .confirmation-hero h2 { font-size: 30px; letter-spacing: -1px; }
+  .order-success .confirmation-hero p { font-size: 13px; }
+  .receipt-meta { flex-wrap: wrap; gap: 10px; font-size: 12px; padding-top: 18px; }
+  .receipt-meta > span:last-child { gap: 9px; }
+  .order-progress { padding-top: 18px; margin-bottom: 22px; }
+  .order-progress li { font-size: 11px; flex-direction: column; align-items: flex-start; gap: 7px; position: relative; }
+  .order-progress li:last-child { flex: 1; }
+  .order-progress li:after { position: absolute; top: 10px; left: 29px; right: 10px; margin: 0; }
+  .receipt-grid { grid-template-columns: 1fr; gap: 22px; }
+  .receipt-delivery { padding: 18px; }
+  .receipt-contact { margin-top: 12px; }
+  .order-notification { margin-top: 23px; padding-top: 21px; }
+  .order-notification strong { font-size: 21px; letter-spacing: -.25px; line-height: 1.35; }
+  .receipt > .button { width: 100%; }
+}
+
+.order-notification + .button { margin-top: 22px; }

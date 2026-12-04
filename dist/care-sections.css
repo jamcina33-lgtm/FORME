@@ -1,0 +1,51 @@
+/* A compact approach panel followed by focused, readable answers. */
+.about.section {
+  margin-top: 64px;
+  padding: 46px 50px;
+  background: #f0edf4;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.about-heading > .eyebrow { color: #6d587c; font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+.about-heading h2 { font-size: 42px; line-height: 1.13; letter-spacing: -1.8px; margin: 18px 0 0; }
+.about-heading > p { max-width: 310px; color: #6d6376; font-size: 16px; line-height: 1.65; margin-top: 20px; }
+.care-principles { padding: 0; margin: 0; list-style: none; }
+.care-principles li { padding: 22px 0; border-bottom: 1px solid #d9d2e2; }
+.care-principles li:first-child { padding-top: 0; }
+.care-principles li:last-child { padding-bottom: 0; border-bottom: 0; }
+.care-principles h3 { font-family: var(--font); font-size: 19px; font-weight: 700; letter-spacing: -.2px; margin-bottom: 8px; }
+.care-principles p { font-size: 17px; font-weight: 600; color: #51445c; line-height: 1.65; max-width: 355px; }
+.faq.section { display: block; border-top: 0; padding: 60px 0 68px; }
+.faq-heading { text-align: center; }
+.faq-heading .eyebrow { color: #786680; font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+.faq-heading h2 { font-size: 35px; margin-top: 10px; letter-spacing: -1.25px; }
+.faq-list { max-width: 850px; margin: 27px auto 0; }
+.faq-list details, .faq-list details:first-child { border: 1px solid #e4dfe9; border-radius: 12px; padding: 20px 24px; margin-top: 12px; background: #fff; }
+.faq-list details[open] { background: #f8f6fa; border-color: #ddd4e5; }
+.faq-list summary { font-size: 16px; font-weight: 600; line-height: 1.6; min-height: 30px; display: flex; align-items: center; padding-right: 45px; }
+.faq-list summary:after { top: 0; right: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #eee8f3; color: #5e436e; font-size: 23px; line-height: 1; }
+.faq-list p { margin-top: 13px; font-size: 16px; line-height: 1.7; max-width: 680px; color: #6e6476; }
+.faq-list .faq-link { display: inline-block; font-size: 14px; font-weight: 500; border-bottom: 1px solid #bfb0cb; padding-bottom: 3px; margin-top: 15px; }
+.faq-list .faq-link:hover { border-color: var(--ink); }
+@media (max-width: 1050px) {
+  .about.section { padding: 38px; gap: 40px; }
+  .about-heading h2 { font-size: 37px; }
+}
+@media (max-width: 760px) {
+  .about.section { grid-template-columns: 1fr; padding: 30px 25px; gap: 28px; margin-top: 44px; border-radius: 15px; }
+  .about-heading h2 { font-size: 33px; letter-spacing: -1.3px; margin-top: 15px; }
+  .about-heading > p { margin-top: 16px; }
+  .care-principles { border-top: 1px solid #d9d2e2; padding-top: 25px; }
+  .care-principles li { padding: 20px 0; }
+  .care-principles h3 { font-size: 18px; }
+  .faq.section { padding: 43px 0 45px; }
+  .faq-heading h2 { font-size: 29px; }
+  .faq-list { margin-top: 22px; }
+  .faq-list details, .faq-list details:first-child { padding: 18px; margin-top: 11px; border-radius: 10px; }
+  .faq-list summary { font-size: 15px; padding-right: 39px; line-height: 1.6; }
+  .faq-list summary:after { width: 28px; height: 28px; font-size: 22px; }
+  .faq-list p { font-size: 15px; line-height: 1.7; }
+}
